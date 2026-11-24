@@ -33,6 +33,7 @@ Add `--dry-run` to see what it would change without writing anything.
 - [ ] Pushed to `main`
 - [ ] Pages: **Settings → Pages → Source: GitHub Actions** (`.github/workflows/site.yml` builds `docs/` with Quarto)
 - [ ] Live at `https://uoftasic.com/<course-id>/` (org Pages; the hub is https://edu.uoftasic.com/)
+- [ ] "← All courses", the first item in the navbar, opens https://edu.uoftasic.com/
 - [ ] Sidebar goes Home → Getting started → Lab 01: Starter script
 - [ ] Math and the sample figure render on the Getting started page
 - [ ] Home page filled in: who the course is for, prerequisites, total time, and the course path rows, with times that add up to the total

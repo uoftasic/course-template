@@ -28,6 +28,8 @@ Keep each kind of file in the folder listed for it.
 
 Three files wire up the site. `docs/_quarto.yml` holds the site settings, sidebar, navbar and per-page PDFs; `docs/_quarto-pdf.yml` builds the whole course as one PDF; and `docs/_filters/course.lua` turns `<details>` answers into collapsed callouts (in PDFs it moves them to an Answers section at the end of each page). Write math as `$inline$` or `$$display$$`. The `{{...}}` tokens in the sample pages (course id, title and description) are filled in by `scripts/init-template.py`; see `TEMPLATE.md`.
 
+The first item in the navbar, "← All courses", links to the education hub at https://edu.uoftasic.com/, which lists every course, so a student on any page of this course can get to the others. Keep it first in the navbar in `docs/_quarto.yml`. `scripts/check_site.py` fails the site build on any page without that link.
+
 ## Course structure
 
 Every course follows the same shape, so a student always knows whether they should be reading or doing, and what comes next. The sample pages show it: `docs/index.md`, `docs/guide/getting-started.md` and `docs/labs/lab-01-overview.md`.
