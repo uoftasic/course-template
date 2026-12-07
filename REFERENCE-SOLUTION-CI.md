@@ -2,7 +2,7 @@
 
 A course whose labs have a starter, a reference solution and a checker should run all three in CI.
 This page says what to check, how to set the job up, and what it costs, with two courses as worked
-examples: DD105-A, whose labs build UVM testbenches with Verilator in the 11.7 GB workbench image,
+examples: DD105-A, whose labs build UVM testbenches with Verilator in the 11.9 GB workbench image,
 and PCB101, whose labs check KiCad boards in KiCad's own image.
 
 Nothing on this page goes on the course site. The workflow lives in `.github/workflows/labs.yml`,
@@ -51,7 +51,7 @@ known before it checks any lab.
 **Use the course's image, pinned by digest.** A tag can be moved to another image, while a digest
 names exactly one, so pinning the digest makes CI run the same tool versions that every expected
 output on the course's pages came from. DD105-A pins
-`hpretl/iic-osic-tools@sha256:3c371645…` in the workflow's `env`, and PCB101 keeps
+`hpretl/iic-osic-tools@sha256:bc8a36ad…` in the workflow's `env`, and PCB101 keeps
 `kicad/kicad:10.0.5@sha256:182c8005…` in `labs/common/kicad-image.txt`, which its wrapper reads.
 
 **Run the image the way students do.** Use `docker run` from a script rather than the job's
@@ -68,7 +68,7 @@ you can run on your own machine with Docker to rehearse it. DD105-A's check step
 
 **Make room for a big image.** GitHub documents 14 GB of SSD for its standard Linux runners
 (`ubuntu-latest` and `ubuntu-24.04`), for public and private repositories alike. DD105-A's image is
-3.76 GB to download and 11.7 GB unpacked, so its workflow first runs
+4.23 GB to download and 11.9 GB unpacked, so its workflow first runs
 `jlumbroso/free-disk-space`, pinned by commit, which removes preinstalled toolchains (Android,
 .NET, Haskell, and the runner's cached Docker images), and then fails with a clear message if less
 than 20 GB is free. It skips that action's apt removals, which its README says are the slow part.
@@ -113,7 +113,7 @@ in the rehearsal. It keeps Verilator's ccache between runs with `actions/cache`.
 compiled file only when the same compiler compiles the same input again, so a restored cache saves
 time without changing what is built.
 
-| Rehearsal of DD105-A's checks, 2 CPUs and 3 GB | Time |
+| Rehearsal of DD105-A's checks on the 2026.08 image, 2 CPUs and 3 GB | Time |
 |---|---|
 | empty ccache | 29 min 39 s |
 | the ccache from the run above | 6 min 42 s, with every build taking 10 to 19 s |
